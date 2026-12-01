@@ -84,7 +84,7 @@ SHEET_HEADERS = (["id", "status", "region", "videoId", "channel", "channelId", "
 
 # 목록 파일에 들어가는 칸(언어 공통) + 언어별 칸
 LIST_COMMON = ["id", "region", "area", "activityType", "grade", "periods", "prepLevel", "cleanupLevel",
-               "templateStatus", "season", "seasonTags", "videoId", "channel", "channelUrl", "seconds", "tags", "title_ko", "pick", "device"]
+               "templateStatus", "season", "seasonTags", "videoId", "channel", "channelUrl", "seconds", "tags", "title_ko", "pick", "device", "basic"]
 LIST_LANG = ["title", "summary", "matReq"]
 # 상세 묶음 파일에 들어가는 칸
 DETAIL_LANG = ["objective", "matOpt", "prep", "outline", "tips", "linkNote"]
@@ -233,6 +233,8 @@ def read_db(path):
             TREND[o["id"]] = 0
         # 학생이 태블릿·크롬북(웨일북)·스마트폰·컴퓨터를 직접 쓰는 수업
         o["device"] = 1 if j.get("device_use") == "학생 기기 활용" else 0
+        # 교실에 늘 있는 재료(종이·색칠 도구·가위·풀 등)만으로 할 수 있는 수업
+        o["basic"] = basic_only(j.get("materials_required"))
         for f, key in TEXT_FIELDS.items():
             v = j.get(key) or {}
             for l in LANGS:
@@ -722,6 +724,21 @@ def build_popular(rows):
 
 
 # ----------------------------- 공유 미리보기 -----------------------------
+BASIC_WORDS = ["종이", "도화지", "a4", "색종이", "색지", "연필", "색연필", "사인펜", "크레파스", "크레용", "네임펜", "마커", "마카", "매직",
+               "볼펜", "지우개", "가위", "풀", "자", "도안", "활동지", "펜", "테이프", "스카치", "양면", "색칠", "채색", "그리기 도구",
+               "스케치북", "파스텔", "오일파스텔", "필기구", "학습지", "신문지"]
+
+
+def basic_only(mat):
+    t = mat.get("ko", "") if isinstance(mat, dict) else s(mat)
+    toks = [x.strip().lower() for x in re.split(r"[,，、/·]|및| 또는 ", s(t)) if x.strip()]
+    if not toks:
+        return 0
+    if any(w in " ".join(toks) for w in ["글루건", "칼", "물감", "먹물", "클레이", "점토"]):
+        return 0
+    return 1 if all(any(b in x for b in BASIC_WORDS) for x in toks) else 0
+
+
 def short(t, n):
     t = re.sub(r"\s+", " ", s(t))
     return t[: n - 1] + "…" if len(t) > n else t
@@ -737,7 +754,13 @@ def write_share_pages(rows):
         if not re.match(r"^[A-Za-z0-9_-]{1,40}$", i):
             continue
         title = o["title_ko"] or i
-        desc = short(o["summary_ko"] + (" 준비물: " + o["matReq_ko"] if o["matReq_ko"] else ""), 160)
+        # 카톡 미리보기 첫머리에 교사가 고를 때 보는 세 가지(학년·차시·도안)를 먼저 보여 준다
+        g = s(o.get("grade"))
+        bits = [("전 학년" if g == "전학년" else g + "학년") if g and g != "불명" else "",
+                (s(o.get("periods")) + "차시") if s(o.get("periods")) not in ("", "불명") else "",
+                {"도안 있음(무료)": "무료 도안", "도안 있음(유료·회원가입)": "도안(유료·가입)"}.get(s(o.get("templateStatus")), "")]
+        lead = " · ".join(b for b in bits if b)
+        desc = short((lead + " | " if lead else "") + o["summary_ko"] + (" 준비물: " + o["matReq_ko"] if o["matReq_ko"] else ""), 160)
         page = SITE_URL + "a/" + i + ".html"
         vid = o["videoId"]
         qid = urllib.parse.quote(i)

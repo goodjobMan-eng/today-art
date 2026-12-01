@@ -142,7 +142,7 @@
     .sort-select { height: 36px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); outline: none; cursor: pointer; }
     .btn-saved-filter { height: 36px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
     .btn-saved-filter.active { color: #a15c00; border-color: #f2c14e; background: #fff8e1; }
-    .btn-draw { height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 700; color: #fff; background: var(--blue); border: none; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
+    .btn-draw { height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 700; color: #fff; background: var(--accent-strong); border: none; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
     .btn-propose { height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 600; color: var(--text-primary); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
     .btn-propose.solid { color: #fff; background: var(--accent); border: 1px solid var(--accent); }
     .btn-propose:disabled, .btn-submit:disabled, .btn-admin:disabled { opacity: 0.6; cursor: wait; }
@@ -182,6 +182,14 @@
     .card-desc { font-size: 13.5px; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--text-muted); margin-top: auto; padding-top: 4px; }
     .card-meta b { color: var(--text-primary); font-weight: 650; }
+    .card-meta .pill { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .card-meta .pill b { color: inherit; font-weight: inherit; }
+    .card-meta .pill.g { background: #f1ecfa; color: #5b3a94; }
+    .card-meta .pill.p { background: #eef6ea; color: #3f7a2a; }
+    .month-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+    .month-chip { padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .month-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .quick-chip.no-ori { border-color: var(--ink); }
     .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .card-rating { font-size: 12px; color: var(--text-muted); font-weight: 600; }
     .card-react { display: flex; gap: 6px; margin-left: auto; }
@@ -360,8 +368,8 @@
       .filter-panel .chip { padding: 7px 12px; font-size: 13.5px; }
       .filter-panel-foot { display: block; padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
       .btn-show-results { width: 100%; height: 48px; border: none; border-radius: var(--radius-md); background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
-      .popular-row, .quick-row { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 2px 20px; scrollbar-width: none; }
-      .popular-row::-webkit-scrollbar, .quick-row::-webkit-scrollbar { display: none; }
+      .popular-row, .quick-row, .month-row { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 2px 20px; scrollbar-width: none; }
+      .popular-row::-webkit-scrollbar, .quick-row::-webkit-scrollbar, .month-row::-webkit-scrollbar { display: none; }
       .popular-wrap { flex-wrap: nowrap; }
       .active-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 12px; padding: 0 20px; scrollbar-width: none; }
       .modal-grid { grid-template-columns: 1fr; gap: 0; }
@@ -369,18 +377,18 @@
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
       .page-layout { padding-top: 12px; }
-      .popular-row, .quick-row, .active-filters { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+      .popular-row, .quick-row, .month-row, .active-filters { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
       .lang-long { display: none; }
       .lang-short { display: inline; }
       .lang-btn { padding: 5px 8px; min-width: 30px; }
       .btn-admin { padding: 6px 9px; font-size: 12.5px; }
-      .intro { padding: 12px 14px; }
-      .intro-text { font-size: 13px; }
-      .tpl-toggle { width: 100%; justify-content: center; }
+      .intro { padding: 0; margin-bottom: 10px; background: none; border: 0; }
+      .intro-text { display: none; }
+      .tpl-toggle { width: 100%; justify-content: center; height: 40px; font-size: 14px; }
       .results-toolbar { margin: 10px 0; flex-direction: column; align-items: stretch; gap: 8px; }
       .results-right { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .results-right > * { width: 100%; }
-      .results-right .btn-draw, .results-right .btn-propose { grid-column: 1 / -1; height: 40px; }
+      .results-right .btn-draw, .results-right .btn-propose { height: 40px; font-size: 13px; padding: 0 8px; }
       .cards-grid { grid-template-columns: 1fr; gap: 12px; }
       .toast { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); text-align: center; max-width: none; }
       .modal-backdrop { padding: 0; align-items: flex-end; }
@@ -392,6 +400,19 @@
       .info-table th { width: 38%; }
     }
     @media (prefers-reduced-motion: reduce) { .filter-panel, .filter-scrim, .card { transition: none; } }
+    @media print {
+      body.printing-lesson > *:not(#detailModal) { display: none !important; }
+      body.printing-lesson #detailModal { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
+      body.printing-lesson .modal-box { max-width: none; max-height: none; height: auto; overflow: visible; box-shadow: none; padding: 0; border-radius: 0; }
+      body.printing-lesson .modal-top { position: static; margin: 0 0 8px; padding: 0; }
+      body.printing-lesson .video-embed, body.printing-lesson .modal-actions, body.printing-lesson .btn-close, body.printing-lesson .needs-server,
+      body.printing-lesson #modalAdminActBox, body.printing-lesson .modal-grid-2, body.printing-lesson .copy-note, body.printing-lesson #modalTags { display: none !important; }
+      body.printing-lesson .modal-grid { display: block; }
+      body.printing-lesson { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.printing-lesson .source-bar .src-report, body.printing-lesson .source-bar button { display: none !important; }
+      body.printing-lesson .panel-block { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; }
+      body.printing-lesson #modalTemplateBox a[href^="http"]::after, body.printing-lesson .source-bar a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; word-break: break-all; }
+    }
   </style>
 </head>
 <body class="no-server">
@@ -457,6 +478,7 @@
     </section>
 
     <div class="quick-row results-hide" id="quickRow"></div>
+    <div class="month-row results-hide" id="monthRow"></div>
     <div class="popular-row results-hide">
       <span class="popular-label" id="popularLabelText">추천 검색어</span>
       <div id="popularKeywordsWrap" class="popular-wrap"></div>
@@ -739,7 +761,7 @@
   const LANGS = ["ko", "en", "ja"];
   const PAGE = 36;
   const KEY = { lang: "art_lang_v1", liked: "art_liked_v1", saved: "art_saved_v1", device: "art_device_v1",
-    popular: "art_popular_v1", gas: "art_gas_url_v1", admin: "art_admin_session", hiddenRev: "art_hidden_reviews_v1" };
+    popular: "art_popular_v1", recent: "art_recent_v1", gas: "art_gas_url_v1", admin: "art_admin_session", hiddenRev: "art_hidden_reviews_v1" };
 
   let currentLang = "ko";
 
@@ -767,7 +789,7 @@
       savedOnly: "★ 내 저장만", searchChip: q => `“${q}”`,
       grade: "학년", periods: "차시", prep: "준비", cleanup: "정리",
       like: n => n === null ? "추천" : `추천 ${n}`, save: n => n === null ? "저장" : `저장 ${n}`,
-      share: "공유", shareCopied: "링크를 복사했어요. 카톡이나 메신저에 붙여 넣으세요.",
+      share: "공유", print: "수업 안내 인쇄", monthLabel: m => `${m}월 수업`, shareCopied: "링크를 복사했어요. 카톡이나 메신저에 붙여 넣으세요.",
       toastLike: "추천했어요.", toastUnlike: "추천을 취소했어요.", toastSave: "내 저장에 담았어요.", toastUnsave: "저장을 취소했어요.",
       toastSendFail: "보내지 못했어요. 잠시 후 다시 해 주세요.",
       rating: "평점", reviews: "후기",
@@ -819,7 +841,7 @@
       footerHow: "영상은 유튜브 공식 플레이어(퍼가기)로만 보여 주며 내려받거나 다시 올리지 않습니다. 도안 파일과 화면 캡처는 올리지 않고 원작자 페이지 링크만 겁니다. 소개 글은 영상을 보고 선생님이 수업을 고르는 데 필요한 정보만 새로 정리한 것입니다.",
       footerTakedown: "원작자께서 소개를 원하지 않으시면 알려 주세요. 바로 내리겠습니다. 삭제 요청:",
       takedownBtn: "사이트에서 바로 요청하기", takedownLabel: "영상 주소(또는 채널 이름)와 연락받을 방법을 적어 주세요.", takedownSend: "보내기", takedownDone: "요청을 받았어요. 확인하는 대로 내리겠습니다.",
-      quickPicks: { easy: "준비·정리 쉬운 수업", one: "1차시에 끝내기", low: "저학년", appreciate: "감상 수업", device: "태블릿·웨일북 수업", season: s => `지금 계절: ${s}` },
+      quickPicks: { basic: "기본 재료로", recent: n => `최근 본 ${n}`, noOrigami: "종이접기 빼고", easy: "준비·정리 쉬움", one: "1차시", low: "저학년", appreciate: "감상", device: "태블릿", season: s => `지금: ${s}` },
       filterLabels: { tpl: "도안", region: "나라", area: "영역", type: "활동 유형", grade: "학년", periods: "차시", device: "전자기기", prep: "준비 난이도", cleanup: "정리 난이도", season: "계절·행사" },
       seasonalQuick: "이맘때 많이 한 수업", seasonalPreviewTag: "미리보기",
       rk: { tabAll: "전체 수업", tabRank: "인기 순위", isNew: "NEW", win: { day: "오늘", week: "이번 주", month: "이번 달" },
@@ -861,7 +883,7 @@
       savedOnly: "★ Saved only", searchChip: q => `“${q}”`,
       grade: "Grade", periods: "Periods", prep: "Prep", cleanup: "Cleanup",
       like: n => n === null ? "Like" : `Like ${n}`, save: n => n === null ? "Save" : `Save ${n}`,
-      share: "Share", shareCopied: "Link copied. Paste it into a chat or message.",
+      share: "Share", print: "Print lesson sheet", monthLabel: m => ["January","February","March","April","May","June","July","August","September","October","November","December"][m - 1], shareCopied: "Link copied. Paste it into a chat or message.",
       toastLike: "Liked.", toastUnlike: "Like removed.", toastSave: "Saved to your list.", toastUnsave: "Removed from your list.",
       toastSendFail: "Couldn't send. Please try again shortly.",
       rating: "Rating", reviews: "Reviews",
@@ -906,7 +928,7 @@
       footerHow: "Videos are shown only through YouTube's official embedded player and are never downloaded or re-uploaded. We never post template files or screenshots, only links to the creators' pages. Lesson notes are our own short write-ups to help teachers choose.",
       footerTakedown: "Creators: if you'd rather not be featured, tell us and we'll remove it right away. Removal requests:",
       takedownBtn: "Request on this site", takedownLabel: "Enter the video link (or channel name) and how we can reach you.", takedownSend: "Send", takedownDone: "Request received. We'll remove it as soon as we check.",
-      quickPicks: { easy: "Easy prep & cleanup", one: "Done in one period", low: "Grades 1–2", appreciate: "Art appreciation", device: "Tablet & laptop lessons", season: s => `Now: ${s}` },
+      quickPicks: { basic: "Basic classroom supplies", recent: n => `Recently viewed ${n}`, noOrigami: "Hide origami", easy: "Easy prep & cleanup", one: "Done in one period", low: "Grades 1–2", appreciate: "Art appreciation", device: "Tablet & laptop lessons", season: s => `Now: ${s}` },
       filterLabels: { tpl: "Template", region: "Country", area: "Area", type: "Activity type", grade: "Grade", periods: "Periods", device: "Devices", prep: "Prep difficulty", cleanup: "Cleanup difficulty", season: "Season / event" },
       seasonalQuick: "Popular this time of year", seasonalPreviewTag: "Preview",
       rk: { tabAll: "All lessons", tabRank: "Top lessons", isNew: "NEW", win: { day: "Today", week: "This week", month: "This month" },
@@ -948,7 +970,7 @@
       savedOnly: "★ 保存のみ", searchChip: q => `「${q}」`,
       grade: "学年", periods: "時間", prep: "準備", cleanup: "片付け",
       like: n => n === null ? "いいね" : `いいね ${n}`, save: n => n === null ? "保存" : `保存 ${n}`,
-      share: "共有", shareCopied: "リンクをコピーしました。メッセージに貼り付けてください。",
+      share: "共有", print: "授業メモを印刷", monthLabel: m => `${m}月の授業`, shareCopied: "リンクをコピーしました。メッセージに貼り付けてください。",
       toastLike: "いいねしました。", toastUnlike: "いいねを取り消しました。", toastSave: "保存リストに追加しました。", toastUnsave: "保存を取り消しました。",
       toastSendFail: "送信できませんでした。しばらくしてからお試しください。",
       rating: "評価", reviews: "レビュー",
@@ -993,7 +1015,7 @@
       footerHow: "動画はYouTube公式の埋め込みプレーヤーでのみ表示し、ダウンロードや再アップロードはしません。図案ファイルや画面キャプチャは掲載せず、作者のページへのリンクのみを載せます。紹介文は先生が授業を選ぶための情報を新たにまとめたものです。",
       footerTakedown: "作者の方で掲載を望まれない場合はお知らせください。すぐに削除します。削除依頼:",
       takedownBtn: "サイトから依頼する", takedownLabel: "動画のURL（またはチャンネル名）と連絡先をご記入ください。", takedownSend: "送信", takedownDone: "依頼を受け付けました。確認後すぐに削除します。",
-      quickPicks: { easy: "準備・片付けがかんたん", one: "1時間で完成", low: "低学年", appreciate: "鑑賞の授業", device: "タブレット・PCの授業", season: s => `今の季節: ${s}` },
+      quickPicks: { basic: "教室にある材料で", recent: n => `最近見た授業 ${n}`, noOrigami: "折り紙以外", easy: "準備・片付けがかんたん", one: "1時間で完成", low: "低学年", appreciate: "鑑賞の授業", device: "タブレット・PCの授業", season: s => `今の季節: ${s}` },
       filterLabels: { tpl: "図案", region: "国", area: "領域", type: "活動の種類", grade: "学年", periods: "時間", device: "デジタル機器", prep: "準備の手間", cleanup: "片付けの手間", season: "季節・行事" },
       seasonalQuick: "この時期によく行われた授業", seasonalPreviewTag: "プレビュー",
       rk: { tabAll: "すべての授業", tabRank: "人気ランキング", isNew: "NEW", win: { day: "今日", week: "今週", month: "今月" },
@@ -1094,7 +1116,13 @@
   ];
   const sel = {};
   FILTERS.forEach(f => { sel[f.key] = new Set(); });
-  let templateOnly = false;
+  let templateOnly = false, basicOnly = false, recentOnly = false;
+  // 최근 본 수업(이 기기에만, 30개까지)
+  let recentIds = []; try { recentIds = JSON.parse(localStorage.getItem("art_recent_v1") || "[]").filter(x => typeof x === "string").slice(0, 30); } catch (e) {}
+  function rememberRecent(id) {
+    recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 30);
+    try { localStorage.setItem("art_recent_v1", JSON.stringify(recentIds)); } catch (e) {}
+  }
 
   const POPULAR_KEYWORDS = {
     "색종이": { ko: "색종이", en: "Origami", ja: "折り紙" }, "명화": { ko: "명화", en: "Masterpiece", ja: "名画" },
@@ -1244,7 +1272,7 @@
       grade: String(o.grade || "불명"), periods: String(o.periods || "불명"), prepLevel: String(o.prepLevel || ""), cleanupLevel: String(o.cleanupLevel || ""),
       templateStatus: ts, hasTemplate: /^도안 있음/.test(ts), season: String(o.season || ""), seasonTags: parseList(o.seasonTags),
       videoId: String(o.videoId || ""), channel: String(o.channel || ""), channelUrl: String(o.channelUrl || ""),
-      seconds: Number(o.seconds) || 0, pick: Number(o.pick) || 0, device: Number(o.device) ? "학생 기기 활용" : "", tags: parseList(o.tags), num: Number((String(o.id).match(/(\d+)$/) || [0, 0])[1]) || 0,
+      seconds: Number(o.seconds) || 0, pick: Number(o.pick) || 0, basic: Number(o.basic) || 0, device: Number(o.device) ? "학생 기기 활용" : "", tags: parseList(o.tags), num: Number((String(o.id).match(/(\d+)$/) || [0, 0])[1]) || 0,
       i18n, likes: 0, saves: 0, reviews: [], d: null
     };
     // 시트에서 바로 받은 경우: 상세 칸도 함께 들어 있다
@@ -1659,6 +1687,8 @@
   }
   function passesFilters(a) {
     if (templateOnly && !a.hasTemplate) return false;
+    if (basicOnly && !a.basic) return false;
+    if (recentOnly && !recentIds.includes(a.id)) return false;
     if (_seasonalRank && !_seasonalRank.has(a.id)) return false;
     for (const f of FILTERS) {
       const s = sel[f.key];
@@ -1675,8 +1705,13 @@
     const m = new Date().getMonth() + 1;
     return m >= 3 && m <= 5 ? "봄" : m >= 6 && m <= 8 ? "여름" : m >= 9 && m <= 11 ? "가을" : "겨울";
   }
+  const ORIGAMI = "종이접기·오리기";
+  const nonOrigamiTypes = () => Object.keys(TERMS.activityType).filter(t => t !== ORIGAMI);
   const QUICK = [
     { k: "seasonal", apply: () => { seasonalOn = true; }, test: () => seasonalOn },
+    { k: "recent", apply: () => { recentOnly = true; }, test: () => recentOnly },
+    { k: "basic", apply: () => { basicOnly = true; }, test: () => basicOnly },
+    { k: "noOrigami", apply: () => { sel.type = new Set(nonOrigamiTypes()); }, test: () => sel.type.size === nonOrigamiTypes().length && !sel.type.has(ORIGAMI) },
     { k: "easy", apply: () => { sel.prep = new Set(["쉬움"]); sel.cleanup = new Set(["쉬움"]); }, test: () => sel.prep.size === 1 && sel.prep.has("쉬움") && sel.cleanup.size === 1 && sel.cleanup.has("쉬움") },
     { k: "one", apply: () => { sel.periods = new Set(["1"]); }, test: () => sel.periods.size === 1 && sel.periods.has("1") },
     { k: "low", apply: () => { sel.grade = new Set(["1-2"]); }, test: () => sel.grade.size === 1 && sel.grade.has("1-2") },
@@ -1686,15 +1721,46 @@
   ];
   function renderQuick() {
     const u = ui();
-    document.getElementById("quickRow").innerHTML = `<span class="quick-label">${u.quick}</span>` + QUICK.filter(q => q.k !== "seasonal" || seasonalVisible()).map(q => {
+    document.getElementById("quickRow").innerHTML = `<span class="quick-label">${u.quick}</span>` + QUICK.filter(q => (q.k !== "seasonal" || seasonalVisible()) && (q.k !== "recent" || recentIds.length)).map(q => {
       const on = q.test();
       if (q.k === "seasonal") {
         const pv = !SEASONAL_ENABLED ? `<span class="pv">${escapeHtml(u.seasonalPreviewTag)}</span>` : "";
         return `<button type="button" class="quick-chip seasonal${on ? " on" : ""}" aria-pressed="${on}" onclick="applyQuick('seasonal')">${escapeHtml(u.seasonalQuick)}${pv}</button>`;
       }
-      const label = q.k === "season" ? u.quickPicks.season(tTerm("season", currentSeason())) : u.quickPicks[q.k];
-      return `<button type="button" class="quick-chip${on ? " on" : ""}" aria-pressed="${on}" onclick="applyQuick('${q.k}')">${escapeHtml(label)}</button>`;
+      const label = q.k === "season" ? u.quickPicks.season(tTerm("season", currentSeason())) : q.k === "recent" ? u.quickPicks.recent(recentIds.length) : u.quickPicks[q.k];
+      return `<button type="button" class="quick-chip${q.k === "noOrigami" ? " no-ori" : ""}${on ? " on" : ""}" aria-pressed="${on}" onclick="applyQuick('${q.k}')">${escapeHtml(label)}</button>`;
     }).join("");
+    renderMonthRow();
+  }
+  /* 이달의 수업: 달마다 교실에서 많이 하는 주제를 검색어로 바로 걸어 준다 */
+  const MONTH_THEMES = {
+    1: [["새해", "new year", "お正月"], ["설날", "lunar new year", "旧正月"], ["눈사람", "snowman", "雪だるま"], ["겨울 풍경", "winter", "冬"], ["연하장", "new year card", "年賀状"]],
+    2: [["설날", "lunar new year", "節分"], ["졸업", "graduation", "卒業"], ["밸런타인", "valentine", "バレンタイン"], ["겨울", "winter", "冬"], ["롤링페이퍼", "card", "メッセージカード"]],
+    3: [["자기소개", "all about me", "自己紹介"], ["이름표", "name tag", "名札"], ["새 학기", "back to school", "新学期"], ["봄", "spring", "春"], ["삼일절", "flag", "旗"]],
+    4: [["봄 꽃", "spring flower", "春の花"], ["벚꽃", "cherry blossom", "桜"], ["식목일", "tree", "木"], ["지구의 날", "earth day", "地球"], ["부활절", "easter", "イースター"]],
+    5: [["카네이션", "carnation", "カーネーション"], ["어버이날", "mother's day", "母の日"], ["어린이날", "children's day", "こどもの日"], ["스승의날", "teacher", "先生"], ["봄", "spring", "春"]],
+    6: [["여름", "summer", "夏"], ["부채", "fan", "うちわ"], ["바다", "ocean", "海"], ["호국", "memorial", "記念"], ["곤충", "insect", "虫"]],
+    7: [["여름", "summer", "夏"], ["바다", "ocean", "海"], ["물고기", "fish", "魚"], ["칠석", "tanabata", "七夕"], ["방학", "summer vacation", "夏休み"]],
+    8: [["여름", "summer", "夏"], ["광복절", "flag", "旗"], ["방학 이야기", "vacation", "夏休み"], ["수박", "watermelon", "スイカ"], ["불꽃놀이", "fireworks", "花火"]],
+    9: [["추석", "harvest moon", "お月見"], ["가을", "autumn", "秋"], ["송편", "moon", "月"], ["나뭇잎", "leaf", "葉っぱ"], ["허수아비", "scarecrow", "かかし"]],
+    10: [["핼러윈", "halloween", "ハロウィン"], ["한글날", "hangul", "文字"], ["가을 풍경", "autumn", "秋"], ["단풍", "fall leaves", "紅葉"], ["호박", "pumpkin", "かぼちゃ"]],
+    11: [["가을", "autumn", "秋"], ["빼빼로", "thanksgiving", "勤労感謝"], ["낙엽", "leaves", "落ち葉"], ["추수감사", "turkey", "収穫"], ["겨울 준비", "winter", "冬"]],
+    12: [["크리스마스", "christmas", "クリスマス"], ["눈사람", "snowman", "雪だるま"], ["트리", "christmas tree", "ツリー"], ["리스", "wreath", "リース"], ["눈꽃", "snowflake", "雪の結晶"], ["학년말", "end of year", "年末"]]
+  };
+  function renderMonthRow() {
+    const box = document.getElementById("monthRow"); if (!box) return;
+    const m = new Date().getMonth() + 1, li = { ko: 0, en: 1, ja: 2 }[currentLang] ?? 0;
+    const cur = document.getElementById("searchInput").value.trim().toLowerCase();
+    box.innerHTML = `<span class="quick-label">${escapeHtml(ui().monthLabel(m))}</span>` + (MONTH_THEMES[m] || []).map(t => {
+      const kw = t[li], on = cur === kw.toLowerCase();
+      return `<button type="button" class="month-chip${on ? " on" : ""}" aria-pressed="${on}" onclick="applyMonthTheme(this.dataset.kw)" data-kw="${escapeHtml(kw)}">${escapeHtml(kw)}</button>`;
+    }).join("");
+  }
+  function applyMonthTheme(kw) {
+    const box = document.getElementById("searchInput");
+    box.value = box.value.trim().toLowerCase() === String(kw).toLowerCase() ? "" : kw;
+    if (viewMode === "rank") setView("all", true);
+    resetPageAndRender();
   }
   function applyQuick(k) {
     const q = QUICK.find(x => x.k === k); if (!q) return;
@@ -1833,7 +1899,7 @@
     else toggleFilter(c.k, c.v);
   }
   function resetFilters(silent) {
-    showSavedOnly = false; templateOnly = false; seasonalOn = false;
+    showSavedOnly = false; templateOnly = false; seasonalOn = false; basicOnly = false; recentOnly = false;
     FILTERS.forEach(f => sel[f.key].clear());
     visibleLimit = PAGE;
     document.getElementById("searchInput").value = "";
@@ -1966,6 +2032,8 @@
       const rank = x => x.templateStatus === "도안 있음(무료)" ? 2 : x.hasTemplate ? 1 : 0;
       return rank(b) - rank(a) || (b.pick || 0) - (a.pick || 0) || popularityScore(b) - popularityScore(a) || b.num - a.num;
     });
+    if (recentOnly) list.sort((a, b) => recentIds.indexOf(a.id) - recentIds.indexOf(b.id));
+    else if (sortVal === "default" && !cands.length && !_seasonalRank && !sel.type.size && !showSavedOnly) list = spreadOrigami(list);
     lastFiltered = list;
     document.getElementById("resultsCountText").innerHTML = u.results(list.length);
     renderActiveFilters(list.length);
@@ -1988,8 +2056,8 @@
       const th = thumbUrl(a.videoId);
       const rs = reviewStats(a);
       const metaBits = [
-        a.grade && a.grade !== "불명" ? `<span><b>${escapeHtml(tTerm("grade", a.grade))}</b></span>` : "",
-        a.periods && a.periods !== "불명" ? `<span><b>${escapeHtml(tTerm("periods", a.periods))}</b></span>` : "",
+        a.grade && a.grade !== "불명" ? `<span class="pill g"><b>${escapeHtml(tTerm("grade", a.grade))}</b></span>` : "",
+        a.periods && a.periods !== "불명" ? `<span class="pill p"><b>${escapeHtml(tTerm("periods", a.periods))}</b></span>` : "",
         a.prepLevel ? `<span>${u.prep} <b>${escapeHtml(tTerm("level", a.prepLevel))}</b></span>` : "",
         a.cleanupLevel ? `<span>${u.cleanup} <b>${escapeHtml(tTerm("level", a.cleanupLevel))}</b></span>` : ""
       ].join("");
@@ -2016,6 +2084,19 @@
           </div>
         </article>`;
     }).join("");
+  }
+  // 기본순에서 종이접기가 앞쪽을 다 차지하지 않게: 4개 중 1개까지만 섞고, 나머지는 뒤로 (순서는 그대로 유지)
+  function spreadOrigami(list) {
+    const ori = [], rest = [];
+    for (const a of list) (a.activityType === ORIGAMI ? ori : rest).push(a);
+    if (!ori.length || !rest.length) return list;
+    const out = []; let i = 0, j = 0;
+    while (i < rest.length || j < ori.length) {
+      for (let k = 0; k < 3 && i < rest.length; k++) out.push(rest[i++]);
+      if (j < ori.length) out.push(ori[j++]);
+      if (i >= rest.length) while (j < ori.length) out.push(ori[j++]);
+    }
+    return out;
   }
   // 이맘때 추천을 보는 중일 때만 설명 한 줄을 만든다(꺼져 있으면 화면에 아무것도 더하지 않음)
   function renderSeasonalNote() {
@@ -2228,9 +2309,17 @@
     openDetailModal(pick.id);
     document.querySelector("#detailModal .modal-box").scrollTop = 0;
   }
+  // 수업 안내만 A4로 인쇄 (영상·버튼·후기는 빼고, 도안 링크는 주소를 같이 찍는다)
+  function printLesson() {
+    document.body.classList.add("printing-lesson");
+    const done = () => { document.body.classList.remove("printing-lesson"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+  }
   function renderModalActions(a) {
     document.getElementById("modalActions").innerHTML = reactButtonsHtml(a)
       + `<button type="button" class="tool-btn" onclick="shareActivity('${a.id}')">${ui().share}</button>`
+      + `<button type="button" class="tool-btn" onclick="printLesson()">${ui().print}</button>`
       + (drawMode ? `<button type="button" class="tool-btn draw" onclick="drawActivity()">${ui().drawAgain}</button>` : "");
   }
 
@@ -2239,6 +2328,7 @@
     if (!a) return;
     const prevId = activeModalId;
     activeModalId = id;
+    rememberRecent(id);
     const u = ui();
     if (staticMode && !a.d) ensureDetail(id).then(() => { if (activeModalId === id) renderDetailBody(a); }).catch(() => {});
     if (staticSocial && !a._revLoaded) ensureReviews(id).then(() => { if (activeModalId === id) renderReviews(a); }).catch(() => {});
@@ -2436,6 +2526,7 @@
     document.getElementById("modalVideoBox").innerHTML = "";
     m.classList.remove("open");
     activeModalId = null; drawMode = false;
+    renderQuick();
     if (fromBack !== true) { if (history.state && history.state.ov === "detail") popOverlayHistory("detail"); else setUrlParam("id", null); }
   }
 
