@@ -1,0 +1,38 @@
+name: 공휴일 매일 점검
+
+# 매일 06:20(한국 시각). 임시공휴일이 정해지면 data/holidays.json이 바뀌고, 교육과정 만들기가 학기 끝을 하루 늦춘다.
+on:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 점검
+        run: node scripts/check-holidays.mjs
+      - name: 바뀌었으면 커밋
+        run: |
+          if [ -n "$(git status --porcelain data/holidays.json)" ]; then
+            git config user.name "holiday-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/holidays.json
+            git commit -m "공휴일 점검 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+            git pull --rebase -q
+            git push
+          else
+            echo "변경 없음"
+          fi
