@@ -2202,8 +2202,8 @@
     const d = t => { const x = new Date(t); return (x.getMonth() + 1) + "월 " + x.getDate() + "일"; };
     const add = (tag, text, to) => { const n = document.createElement(tag); n.textContent = text; (to || el).append(n); return n; };
     el.textContent = "";
-    add("b", (w[0] - 864e5 * 3 > now ? "다음 수업 주 (" + d(w[0]) + "부터)" : "이번 주 수업") + ", " + o.g + "학년 " + w[2]);
-    w[3].forEach(x => { const s = add("span", (x[4] ? "✓ " : "") + x[0] + " " + x[2] + "시간"); if (x[3]) add("small", "준비물 " + x[3], s); });
+    add("b", o.t ? (w[0] === now ? "오늘 수업 " : "다음 수업 ") + w[2] : (w[0] - 864e5 * 3 > now ? "다음 수업 주 (" + d(w[0]) + "부터)" : "이번 주 수업") + ", " + o.g + "학년 " + w[2]);
+    w[3].forEach(x => { const s = add("span", (x[4] ? "✓ " : "") + x[0] + (x[2] ? " " + x[2] + "시간" : "")); if (x[3]) add("small", "준비물 " + x[3], s); });
     add("small", "진도 적기, 수업 바꾸기 →").style.marginTop = "8px";
   }
   function updateSavedFilterButton() {
