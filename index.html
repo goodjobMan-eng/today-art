@@ -155,6 +155,9 @@
 
     .saved-tools { margin: 0 0 14px; padding: 12px 14px; background: #fff8e1; border: 1px solid #f2d27a; border-radius: var(--radius-md); }
     .saved-tools[hidden] { display: none; }
+    .cur-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 13px 16px; border-radius: var(--radius-md); background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: none; text-align: left; }
+    .cur-btn small { display: block; font-size: 13px; font-weight: 500; }
+    .cur-btn[hidden] { display: none; }
     .saved-tools-note { font-size: 12.5px; color: #7a4f00; margin-bottom: 8px; line-height: 1.5; }
     .saved-tools-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .tool-btn { height: 34px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
@@ -499,6 +502,7 @@
 
     <div class="active-filters" id="activeFilters" hidden></div>
     <div class="saved-tools" id="savedTools" hidden>
+      <a class="cur-btn" id="btnCurriculum" href="/curriculum/"><span>교육과정 만들기<small>저장한 수업으로 시수표, 평가계획, 평가 도구, 준비물까지 한글 파일로</small></span><span aria-hidden="true">→</span></a>
       <p class="saved-tools-note" id="savedToolsNote"></p>
       <div class="saved-tools-btns">
         <button type="button" class="tool-btn" id="btnSavedLink" onclick="copySavedLink()"></button>
@@ -2042,7 +2046,7 @@
     if (!list.length) {
       more.style.display = "none";
       const savedEmpty = showSavedOnly && savedSet.size === 0;
-      grid.innerHTML = `<div class="empty-box"><p>${savedEmpty ? u.savedEmptyTitle : u.emptyTitle}</p><p>${savedEmpty ? u.savedEmptySub : u.emptySub}</p>
+      grid.innerHTML = `<div class="empty-box"><p>${savedEmpty ? u.savedEmptyTitle : u.emptyTitle}</p><p>${savedEmpty ? u.savedEmptySub : u.emptySub}</p>${savedEmpty && currentLang === "ko" ? `<p><a href="/curriculum/" style="font-weight:700;">저장한 수업으로 교육과정 만들기 →</a></p>` : ""}
         <button type="button" class="btn-reset" onclick="${savedEmpty ? "toggleSavedOnly()" : "resetFilters()"}">${savedEmpty ? u.showAll : u.reset}</button></div>`;
       return;
     }
@@ -2185,6 +2189,7 @@
     const tools = document.getElementById("savedTools");
     tools.hidden = !(showSavedOnly && savedSet.size > 0);
     document.getElementById("savedToolsNote").textContent = u.savedNote;
+      document.getElementById("btnCurriculum").hidden = currentLang !== "ko";
     document.getElementById("btnSavedLink").textContent = u.savedLink;
     document.getElementById("btnSavedFile").textContent = u.savedFile;
   }
