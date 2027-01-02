@@ -158,6 +158,8 @@
     .cur-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 13px 16px; border-radius: var(--radius-md); background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: none; text-align: left; }
     .cur-btn small { display: block; font-size: 13px; font-weight: 500; }
     .cur-btn[hidden] { display: none; }
+    .cur-tag { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border, #e5e7eb); font-size: 13px; line-height: 1.7; }
+    .cur-tag span { display: inline-block; padding: 0 7px; margin: 0 2px 2px 0; border: 1px solid currentColor; border-radius: 4px; font-weight: 600; }
     .saved-tools-note { font-size: 12.5px; color: #7a4f00; margin-bottom: 8px; line-height: 1.5; }
     .saved-tools-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .tool-btn { height: 34px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
@@ -502,7 +504,7 @@
 
     <div class="active-filters" id="activeFilters" hidden></div>
     <div class="saved-tools" id="savedTools" hidden>
-      <a class="cur-btn" id="btnCurriculum" href="/curriculum/"><span>교육과정 만들기<small>저장한 수업으로 시수표, 평가계획, 평가 도구, 준비물까지 한글 파일로</small></span><span aria-hidden="true">→</span></a>
+      <a class="cur-btn" id="btnCurriculum" href="/curriculum/?make=1"><span>교육과정 만들기<small>저장한 수업만으로 시수표, 평가계획, 평가 도구, 준비물까지 한 번에</small></span><span aria-hidden="true">→</span></a>
       <p class="saved-tools-note" id="savedToolsNote"></p>
       <div class="saved-tools-btns">
         <button type="button" class="tool-btn" id="btnSavedLink" onclick="copySavedLink()"></button>
@@ -578,6 +580,7 @@
         <div class="panel-block">
           <div class="panel-title" id="tInfo"></div>
           <table class="info-table"><tbody id="modalInfo"></tbody></table>
+          <div id="modalCurTag"></div>
           <div class="tag-list" id="modalTags" style="margin-top:10px;"></div>
           <div style="margin-top:10px;" class="needs-server"><button type="button" class="tool-btn" id="btnProposeEdit" onclick="openEditModal()"></button></div>
         </div>
@@ -2046,7 +2049,7 @@
     if (!list.length) {
       more.style.display = "none";
       const savedEmpty = showSavedOnly && savedSet.size === 0;
-      grid.innerHTML = `<div class="empty-box"><p>${savedEmpty ? u.savedEmptyTitle : u.emptyTitle}</p><p>${savedEmpty ? u.savedEmptySub : u.emptySub}</p>${savedEmpty && currentLang === "ko" ? `<p><a href="/curriculum/" style="font-weight:700;">저장한 수업으로 교육과정 만들기 →</a></p>` : ""}
+      grid.innerHTML = `<div class="empty-box"><p>${savedEmpty ? u.savedEmptyTitle : u.emptyTitle}</p><p>${savedEmpty ? u.savedEmptySub : u.emptySub}</p>${savedEmpty && currentLang === "ko" ? `<p><a href="/curriculum/" style="font-weight:700;">추천 수업으로 교육과정 만들기 →</a></p>` : ""}
         <button type="button" class="btn-reset" onclick="${savedEmpty ? "toggleSavedOnly()" : "resetFilters()"}">${savedEmpty ? u.showAll : u.reset}</button></div>`;
       return;
     }
@@ -2419,7 +2422,22 @@
     document.getElementById("modalInfo").innerHTML = rows.map(r => `<tr><th scope="row">${escapeHtml(r[0])}</th><td>${escapeHtml(r[1])}</td></tr>`).join("");
     document.getElementById("modalTags").innerHTML = currentLang === "ko" || a.region === "KR"
       ? a.tags.map(t => `<button type="button" class="tag" onclick="searchTag(this.textContent)">#${escapeHtml(t)}</button>`).join("") : "";
+    const ctb = document.getElementById("modalCurTag"); ctb.innerHTML = "";
+    renderCurTag(ctb, { ...a, title_ko: a.i18n.ko.title, tags: a.tags.join(",") });
     renderAdminActBox(a);
+  }
+
+  // ---------- 교육과정 태그: 학년군, 묶음, 단계, 성취기준 (/curriculum/tag.js, 상세 화면을 처음 열 때만 불러온다) ----------
+  let curTagLoad = null;
+  function renderCurTag(box, rec) {
+    if (!box || currentLang !== "ko") return;
+    const draw = () => {
+      const t = window.CTAG && window.CTAG.label(rec);
+      if (!t || !box.isConnected || box.querySelector(".cur-tag")) return;
+      box.insertAdjacentHTML("beforeend", `<div class="cur-tag"><strong>교육과정:</strong> ${[t.kind, t.name, t.stage, t.h + "시간"].map(v => `<span>${escapeHtml(v)}</span>`).join(" ")}${t.std.map(s => `<br>${s.b} ${s.c.map(escapeHtml).join(", ")}`).join("")}</div>`);
+    };
+    if (window.CTAG) return draw();
+    (curTagLoad ||= new Promise(ok => { const s = document.createElement("script"); s.src = "/curriculum/tag.js"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); })).then(draw);
   }
   // 관리자로 로그인했을 때만: 이 수업 숨기기 · 도안 링크만 지우기 · 숨김 해제
   function renderAdminActBox(a) {
